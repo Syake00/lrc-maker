@@ -1,3 +1,4 @@
+import LSK from "#const/local_key.json" assert { type: "json" };
 import SSK from "#const/session_key.json" assert { type: "json" };
 import { useCallback, useContext, useEffect, useReducer, useRef } from "react";
 import { useKeyBindings } from "../hooks/useKeyBindings.js";
@@ -102,6 +103,13 @@ export const Footer: React.FC = () => {
         receiveFile(file, setAudioSrc);
     }, []);
 
+    useEffect(() => {
+        const savedVolume = Number.parseFloat(localStorage.getItem(LSK.volume)!);
+        if (!Number.isNaN(savedVolume)) {
+            audioRef.volume = savedVolume;
+        }
+    }, []);
+
     const rafId = useRef(0);
 
     const onAudioLoadedMetadata = useCallback(() => {
@@ -158,6 +166,14 @@ export const Footer: React.FC = () => {
         });
     }, []);
 
+    const onAudioVolumeChange = useCallback(() => {
+        audioStatePubSub.pub({
+            type: AudioActionType.volumeChange,
+            payload: { volume: audioRef.volume, muted: audioRef.muted },
+        });
+        localStorage.setItem(LSK.volume, audioRef.volume.toFixed(2));
+    }, []);
+
     const onAudioError = useCallback(
         (ev: React.SyntheticEvent<HTMLAudioElement>) => {
             const audio = ev.target as HTMLAudioElement;
@@ -186,6 +202,7 @@ export const Footer: React.FC = () => {
                 onEnded={onAudioEnded}
                 onTimeUpdate={onAudioTimeUpdate}
                 onRateChange={onAudioRateChange}
+                onVolumeChange={onAudioVolumeChange}
                 onError={onAudioError}
             />
             {prefState.builtInAudio || <LrcAudio lang={lang} />}

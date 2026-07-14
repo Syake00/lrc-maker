@@ -1,8 +1,9 @@
 import SSK from "#const/session_key.json" assert { type: "json" };
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as ReactDOM from "react-dom";
 import { AudioActionType, audioStatePubSub } from "../utils/audiomodule.js";
 import { CloseSVG } from "./svg.js";
+import { toastPubSub } from "./toast.js";
 
 interface ILoadAudioDialogRef extends React.RefObject<HTMLDetailsElement> {
     readonly isOpen: boolean;
@@ -84,6 +85,51 @@ export const LoadAudio: React.FC<ILoadAudioOptions> = ({ setAudioSrc, lang }) =>
         ev.target.select();
     }, []);
 
+    const [downloading, setDownloading] = useState(false);
+
+    const onYoutubeSubmit = useCallback(
+        (ev: React.FormEvent<HTMLFormElement>) => {
+            ev.preventDefault();
+
+            if (downloading) {
+                return;
+            }
+
+            const form = ev.target as HTMLFormElement;
+            const urlInput = form.elements.namedItem("youtube-url") as HTMLInputElement;
+            const url = urlInput.value;
+
+            setDownloading(true);
+
+            // the dev/preview server spawns yt-dlp behind this endpoint
+            fetch(`api/youtube-audio?url=${encodeURIComponent(url)}`)
+                .then(async (res) => {
+                    if (!res.ok) {
+                        const detail = await res
+                            .json()
+                            .then((data: { error?: string }) => data.error)
+                            .catch(() => undefined);
+                        throw new Error(detail ?? `HTTP ${res.status}`);
+                    }
+                    return res.blob();
+                })
+                .then((blob) => {
+                    sessionStorage.removeItem(SSK.audioSrc);
+                    setAudioSrc(URL.createObjectURL(blob));
+                })
+                .catch((error: Error) => {
+                    toastPubSub.pub({
+                        type: "warning",
+                        text: `${lang.notify.youtubeFailed}: ${error.message}`,
+                    });
+                })
+                .finally(() => {
+                    setDownloading(false);
+                });
+        },
+        [setAudioSrc, lang, downloading],
+    );
+
     return ReactDOM.createPortal(
         <details ref={loadAudioDialogRef} className="dialog fixed loadaudio-dialog" onToggle={onToggle}>
             <summary className="dialog-close">
@@ -120,6 +166,32 @@ export const LoadAudio: React.FC<ILoadAudioOptions> = ({ setAudioSrc, lang }) =>
                                 onFocus={onFocus}
                             />
                             <input className="button" type="submit" />
+                        </form>
+                    </div>
+                </div>
+
+                <div className="loadaudio-tab loadaudio-via-youtube">
+                    <input type="radio" name="tabgroup" id="tab-youtube" />
+                    <label className="ripple" htmlFor="tab-youtube">
+                        {lang.loadAudio.youtube}
+                    </label>
+                    <div className="loadaudio-content">
+                        <form className="audio-input-form" title={lang.loadAudio.youtubeTip} onSubmit={onYoutubeSubmit}>
+                            <input
+                                type="url"
+                                name="youtube-url"
+                                required={true}
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                autoCapitalize="none"
+                                autoComplete="off"
+                                autoCorrect="off"
+                                spellCheck={false}
+                                disabled={downloading}
+                                onFocus={onFocus}
+                            />
+                            <button className="button" type="submit" disabled={downloading}>
+                                {downloading ? lang.loadAudio.downloading : lang.loadAudio.submit}
+                            </button>
                         </form>
                     </div>
                 </div>

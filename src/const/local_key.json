@@ -1,5 +1,6 @@
 {
     "lyric": "lrc-maker-lyric",
+    "volume": "lrc-maker-volume",
     "preferences": "lrc-maker-preferences",
     "token": "lrc-maker-oauth-token",
     "gistId": "lrc-maker-gist-id",

@@ -18,6 +18,9 @@
         "replay5s": "replay 5s",
         "forward5s": "forward 5s",
         "resetRate": "reset playback rate",
+        "volume": "volume",
+        "mute": "mute",
+        "unmute": "unmute",
         "error": [
             "audio error",
             "audio aborted by user",
@@ -29,7 +32,11 @@
     "loadAudio": {
         "file": "File",
         "url": "URL",
-        "loadFile": "Click here or drop audio file in this page"
+        "loadFile": "Click here or drop audio file in this page",
+        "youtube": "YouTube",
+        "submit": "Load",
+        "youtubeTip": "Import audio from a YouTube URL (requires yt-dlp on the local server)",
+        "downloading": "Downloading…"
     },
     "home": {
         "tips": "Tips",
@@ -86,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "Audio loaded."
+        "audioLoaded": "Audio loaded.",
+        "youtubeFailed": "YouTube import failed"
     }
 }

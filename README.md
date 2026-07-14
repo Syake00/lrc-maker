@@ -45,6 +45,20 @@ Development branch links:
 |   <kbd>ctrl</kbd><kbd>↓</kbd> / <kbd>⌘</kbd><kbd>↓</kbd>    | speed down playback rate |
 |                        <kbd>R</kbd>                         |   reset playback rate    |
 
+## YouTube import (yt-dlp)
+
+When running locally (`npm start` for the dev server or `vite preview` after a build), the load-audio dialog has a
+**YouTube** tab. Paste a YouTube URL there and the local server launches [yt-dlp](https://github.com/yt-dlp/yt-dlp) in
+the background to extract the audio track and load it into the player.
+
+Requirements:
+
+- `yt-dlp` must be installed and available in `PATH`.
+- This feature only works with the local dev/preview server. It is not available on static deployments (e.g. GitHub
+  Pages), since there is no backend to run yt-dlp.
+
+Only download content when you have the right to do so.
+
 ## Compatibility
 
 The most modern browsers are supported. The current version uses a lot of modern browser APIs to improve performance and improve the user experience. This project uses the ES Module to load the script code, which means that the browser version should meet the following requirements.

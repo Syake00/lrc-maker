@@ -18,12 +18,25 @@
         "replay5s": "倒轉 5s",
         "forward5s": "快轉 5s",
         "resetRate": "重設播放速度",
-        "error": ["音訊錯誤", "音訊請求被用戶終止", "音訊網絡請求錯誤", "音訊解碼錯誤", "瀏覽器無法支援此音訊格式"]
+        "volume": "音量",
+        "mute": "靜音",
+        "unmute": "取消靜音",
+        "error": [
+            "音訊錯誤",
+            "音訊請求被用戶終止",
+            "音訊網絡請求錯誤",
+            "音訊解碼錯誤",
+            "瀏覽器無法支援此音訊格式"
+        ]
     },
     "loadAudio": {
         "file": "檔案",
         "url": "URL",
-        "loadFile": "點選這裏或直接拖放音訊檔案到這個頁面"
+        "loadFile": "點選這裏或直接拖放音訊檔案到這個頁面",
+        "youtube": "YouTube",
+        "submit": "載入",
+        "youtubeTip": "從 YouTube 連結匯入音訊（需要本地伺服器安裝 yt-dlp）",
+        "downloading": "匯入中…"
     },
     "home": {
         "tips": "提示",
@@ -80,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "音訊已匯入"
+        "audioLoaded": "音訊已匯入",
+        "youtubeFailed": "YouTube 匯入失敗"
     }
 }

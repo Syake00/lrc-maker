@@ -9,7 +9,7 @@ import {
 } from "../utils/audiomodule.js";
 import { appContext, ChangBits } from "./app.context";
 import { loadAudioDialogRef } from "./loadaudio.js";
-import { Forward5sSVG, LoadAudioSVG, PauseSVG, PlaySVG, Replay5sSVG } from "./svg.js";
+import { Forward5sSVG, LoadAudioSVG, PauseSVG, PlaySVG, Replay5sSVG, VolumeOffSVG, VolumeUpSVG } from "./svg.js";
 import { Waveform } from "./waveform";
 
 interface ISliderProps {
@@ -196,6 +196,58 @@ const RateSlider: React.FC<{ lang: Language }> = ({ lang }) => {
     );
 };
 
+const VolumeControl: React.FC<{ lang: Language }> = ({ lang }) => {
+    const self = useRef(Symbol(VolumeControl.name));
+
+    const [volume, setVolume] = useState(audioRef.volume);
+    const [muted, setMuted] = useState(audioRef.muted);
+
+    useEffect(() => {
+        return audioStatePubSub.sub(self.current, (data: AudioState) => {
+            if (data.type === AudioActionType.volumeChange) {
+                setVolume(data.payload.volume);
+                setMuted(data.payload.muted);
+            }
+        });
+    }, []);
+
+    const onVolumeChange = useCallback((ev: React.ChangeEvent<HTMLInputElement>) => {
+        const value = Number.parseFloat(ev.target.value);
+        setVolume(value);
+        audioRef.volume = value;
+        if (audioRef.muted) {
+            audioRef.muted = false;
+        }
+    }, []);
+
+    const onMuteToggle = useCallback(() => {
+        audioRef.muted = !audioRef.muted;
+    }, []);
+
+    const silent = muted || volume === 0;
+
+    return (
+        <>
+            <button
+                className="ripple glow"
+                title={muted ? lang.audio.unmute : lang.audio.mute}
+                onClick={onMuteToggle}
+            >
+                {silent ? <VolumeOffSVG /> : <VolumeUpSVG />}
+            </button>
+
+            <Slider
+                className="volume"
+                min={0}
+                max={1}
+                step="any"
+                value={muted ? 0 : volume}
+                onInput={onVolumeChange}
+            />
+        </>
+    );
+};
+
 export const LrcAudio: React.FC<{ lang: Language }> = ({ lang }) => {
     const self = useRef(Symbol(LrcAudio.name));
 
@@ -260,6 +312,7 @@ export const LrcAudio: React.FC<{ lang: Language }> = ({ lang }) => {
             </button>
 
             <TimeLine duration={duration} paused={paused} />
+            <VolumeControl lang={lang} />
             <RateSlider lang={lang} />
         </section>
     );

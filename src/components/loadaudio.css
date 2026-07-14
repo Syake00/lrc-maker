@@ -130,9 +130,14 @@
     border-bottom: 1px solid var(--theme-color);
 }
 
-.audio-input-form > input[type="submit"] {
+.audio-input-form > input[type="submit"], .audio-input-form > button {
+    font-size: 1rem;
     border: 0;
     appearance: none;
+}
+
+.audio-input-form > button[disabled] {
+    opacity: 0.5;
 }
 
 @keyframes dialog-slide-in {

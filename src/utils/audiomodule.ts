@@ -7,6 +7,8 @@ interface IAudioRef extends React.RefObject<HTMLAudioElement> {
     readonly paused: boolean;
     playbackRate: number;
     currentTime: number;
+    volume: number;
+    muted: boolean;
     toggle: () => void;
     step: (
         ev: React.MouseEvent | React.KeyboardEvent | MouseEvent | KeyboardEvent,
@@ -36,6 +38,24 @@ export const audioRef: IAudioRef = {
     set playbackRate(rate: number) {
         if (this.current !== null) {
             this.current.playbackRate = rate;
+        }
+    },
+
+    get volume() {
+        return this.current?.volume ?? 1;
+    },
+    set volume(volume: number) {
+        if (this.current !== null) {
+            this.current.volume = guard(volume, 0, 1);
+        }
+    },
+
+    get muted() {
+        return this.current?.muted ?? false;
+    },
+    set muted(muted: boolean) {
+        if (this.current !== null) {
+            this.current.muted = muted;
         }
     },
 
@@ -73,6 +93,7 @@ export const enum AudioActionType {
     pause,
     getDuration,
     rateChange,
+    volumeChange,
 }
 
 export type AudioState =
@@ -87,6 +108,10 @@ export type AudioState =
     | {
         type: AudioActionType.rateChange;
         payload: number;
+    }
+    | {
+        type: AudioActionType.volumeChange;
+        payload: { volume: number; muted: boolean };
     };
 
 export const audioStatePubSub = createPubSub<AudioState>();

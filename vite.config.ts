@@ -8,6 +8,7 @@ import { swc } from "rollup-plugin-swc3";
 import { defineConfig, type HtmlTagDescriptor } from "vite";
 import pkg from "./package.json" with { type: "json" };
 import sw_plugin from "./plugins/sw-plugin";
+import ytdlp_plugin from "./plugins/ytdlp-plugin";
 
 const hash = execSync("git rev-parse --short HEAD").toString().trim();
 const updateTime = execSync("git log -1 --format=%cI").toString().trim();
@@ -60,6 +61,7 @@ export default defineConfig({
             },
         },
         sw_plugin(),
+        ytdlp_plugin(),
     ],
     base: "./",
     define: {

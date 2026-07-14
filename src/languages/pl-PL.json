@@ -18,6 +18,9 @@
         "replay5s": "cofnij o 5s",
         "forward5s": "przewiń o 5s",
         "resetRate": "zresetuj szybkość odtwarzania",
+        "volume": "głośność",
+        "mute": "wycisz",
+        "unmute": "wyłącz wyciszenie",
         "error": [
             "błąd audio",
             "odtwarzanie audio przerwane przez użytkownika",
@@ -29,7 +32,11 @@
     "loadAudio": {
         "file": "Plik",
         "url": "URL",
-        "loadFile": "Kliknij lub upuść plik audio na tej stronie"
+        "loadFile": "Kliknij lub upuść plik audio na tej stronie",
+        "youtube": "YouTube",
+        "submit": "Wczytaj",
+        "youtubeTip": "Importuj audio z adresu YouTube (wymaga yt-dlp na serwerze lokalnym)",
+        "downloading": "Pobieranie…"
     },
     "home": {
         "tips": "Porady",
@@ -86,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "Audio załadowane."
+        "audioLoaded": "Audio załadowane.",
+        "youtubeFailed": "Import z YouTube nie powiódł się"
     }
 }

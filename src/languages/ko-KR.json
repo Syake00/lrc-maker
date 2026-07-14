@@ -18,6 +18,9 @@
         "replay5s": "5초 뒤로 가기",
         "forward5s": "5초 건너뛰기",
         "resetRate": "재생 속도 다시 설정",
+        "volume": "음량",
+        "mute": "음소거",
+        "unmute": "음소거 해제",
         "error": [
             "오디오 오류",
             "사용자가 오디오를 중단함",
@@ -29,7 +32,11 @@
     "loadAudio": {
         "file": "파일",
         "url": "링크",
-        "loadFile": "파일 선택하거나 오디오 파일을 이 페이지에 드롭하세요"
+        "loadFile": "파일 선택하거나 오디오 파일을 이 페이지에 드롭하세요",
+        "youtube": "YouTube",
+        "submit": "불러오기",
+        "youtubeTip": "YouTube URL에서 오디오 가져오기 (로컬 서버에 yt-dlp 필요)",
+        "downloading": "가져오는 중…"
     },
     "home": {
         "tips": "사용법",
@@ -86,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "음원 로드됨"
+        "audioLoaded": "음원 로드됨",
+        "youtubeFailed": "YouTube 가져오기 실패"
     }
 }

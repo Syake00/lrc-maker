@@ -116,6 +116,17 @@ audio[src] + .lrc-audio > .loadaudio-button > svg {
     max-width: 150px;
 }
 
+.volume-slider {
+    flex: 1 1 auto;
+    max-width: 100px;
+}
+
+@media (width <= 768px) {
+    .volume-slider {
+        display: none;
+    }
+}
+
 input[type="range"] {
     --thumb-size: 16px;
 

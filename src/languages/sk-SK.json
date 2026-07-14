@@ -18,6 +18,9 @@
         "replay5s": "dozadu 5s",
         "forward5s": "dopredu 5s",
         "resetRate": "obnoviť rýchlosť prehrávania",
+        "volume": "hlasitosť",
+        "mute": "stlmiť",
+        "unmute": "zrušiť stlmenie",
         "error": [
             "chyba zvuku",
             "zvuk prerušený používateľom",
@@ -29,7 +32,11 @@
     "loadAudio": {
         "file": "Súbor",
         "url": "URL",
-        "loadFile": "Kliknite sem alebo presuňte zvukový súbor na túto stránku"
+        "loadFile": "Kliknite sem alebo presuňte zvukový súbor na túto stránku",
+        "youtube": "YouTube",
+        "submit": "Načítať",
+        "youtubeTip": "Importovať zvuk z YouTube URL (vyžaduje yt-dlp na lokálnom serveri)",
+        "downloading": "Sťahuje sa…"
     },
     "home": {
         "tips": "Tipy",
@@ -86,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "Zvuk načítaný."
+        "audioLoaded": "Zvuk načítaný.",
+        "youtubeFailed": "Import z YouTube zlyhal"
     }
 }

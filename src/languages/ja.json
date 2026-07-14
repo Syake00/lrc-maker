@@ -18,6 +18,9 @@
         "replay5s": "5秒戻る",
         "forward5s": "5秒進む",
         "resetRate": "再生速度をリセット",
+        "volume": "音量",
+        "mute": "ミュート",
+        "unmute": "ミュート解除",
         "error": [
             "オーディオエラー",
             "オーディオダウンロードエラー",
@@ -29,7 +32,11 @@
     "loadAudio": {
         "file": "ファイル",
         "url": "URL",
-        "loadFile": "ここをクリックするか、このページにオーディオファイルをドロップしてください"
+        "loadFile": "ここをクリックするか、このページにオーディオファイルをドロップしてください",
+        "youtube": "YouTube",
+        "submit": "読み込む",
+        "youtubeTip": "YouTubeのURLから楽曲を取り込む（ローカルサーバーにyt-dlpが必要）",
+        "downloading": "取り込み中…"
     },
     "home": {
         "tips": "プロンプト",
@@ -86,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "オーディオがロードされました"
+        "audioLoaded": "オーディオがロードされました",
+        "youtubeFailed": "YouTubeからの取り込みに失敗しました"
     }
 }

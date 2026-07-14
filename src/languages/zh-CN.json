@@ -18,12 +18,25 @@
         "replay5s": "后退 5 秒",
         "forward5s": "前进 5 秒",
         "resetRate": "重置播放速度",
-        "error": ["音频错误", "音频请求被用户终止", "音频网络请求错误", "音频解码错误", "浏览器无法支持此音频格式"]
+        "volume": "音量",
+        "mute": "静音",
+        "unmute": "取消静音",
+        "error": [
+            "音频错误",
+            "音频请求被用户终止",
+            "音频网络请求错误",
+            "音频解码错误",
+            "浏览器无法支持此音频格式"
+        ]
     },
     "loadAudio": {
         "file": "文件",
         "url": "外链",
-        "loadFile": "点击这里或直接拖放音频到这个页面"
+        "loadFile": "点击这里或直接拖放音频到这个页面",
+        "youtube": "YouTube",
+        "submit": "载入",
+        "youtubeTip": "从 YouTube 链接导入音频（需要本地服务器安装 yt-dlp）",
+        "downloading": "导入中…"
     },
     "home": {
         "tips": "提示",
@@ -80,6 +93,7 @@
         }
     },
     "notify": {
-        "audioLoaded": "音频已载入"
+        "audioLoaded": "音频已载入",
+        "youtubeFailed": "YouTube 导入失败"
     }
 }
